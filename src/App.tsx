@@ -744,6 +744,11 @@ function Nav({
             ))} 
           </nav>
           <div className="topbar__right">
+            <button className="menu-mobile" type="button" aria-label="Abrir menu">
+              <span />
+              <span />
+              <span />
+            </button>
             <LogoLockup src="/logo-sommeliAna.png" height={38} />
           </div>
         </div>

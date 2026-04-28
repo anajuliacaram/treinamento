@@ -73,6 +73,28 @@
   flex: 0 0 auto;
 }
 
+.menu-mobile {
+  display: none;
+  width: 42px;
+  height: 42px;
+  border: 0;
+  border-radius: 14px;
+  place-items: center;
+  gap: 4px;
+  padding: 0;
+  background: rgba(255, 250, 243, 0.88);
+  box-shadow: 0 8px 18px rgba(43, 22, 14, 0.08);
+  cursor: pointer;
+}
+
+.menu-mobile span {
+  display: block;
+  width: 18px;
+  height: 2px;
+  border-radius: 999px;
+  background: var(--ink);
+}
+
 .topbar__nav {
   display: inline-flex;
   align-items: center;
@@ -1790,12 +1812,61 @@
 }
 
 @media (max-width: 720px) {
+  .topbar {
+    padding: 10px 16px;
+  }
+
+  .topbar__inner {
+    width: 100%;
+    height: 44px;
+    padding: 0;
+    flex-wrap: nowrap;
+    gap: 12px;
+  }
+
+  .topbar-spacer {
+    height: 64px;
+  }
+
+  .topbar__nav {
+    display: none;
+  }
+
+  .topbar__right .logo-lockup {
+    display: none;
+  }
+
+  .menu-mobile {
+    display: grid;
+  }
+
+  .logo-lockup__mark {
+    max-width: 118px;
+    max-height: 40px !important;
+  }
+
   .page-shell,
   .page-shell--narrow,
   .detail-hero__inner,
   .detail-tabs__inner,
   .detail-content {
-    width: min(100% - 24px, 100%);
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .page-shell,
+  .page-shell--narrow,
+  .page-shell--tight {
+    padding: 16px;
+  }
+
+  .hero {
+    gap: 12px;
+  }
+
+  .hero__content {
+    padding: 20px 16px;
+    min-height: 0;
   }
 
   .hero__content,
@@ -1805,36 +1876,247 @@
   .assistant-card,
   .quote-card,
   .product-panel__body {
-    padding: 20px;
+    padding: 16px;
+    border-radius: 14px;
+  }
+
+  .eyebrow {
+    padding: 6px 10px;
+    font-size: 0.66rem;
+    letter-spacing: 0.08em;
+  }
+
+  .hero__title {
+    margin-top: 14px;
+    max-width: none;
+    font-size: 28px;
+    line-height: 1.2;
+    letter-spacing: -0.035em;
+  }
+
+  .hero__accent {
+    line-height: 1.1;
+  }
+
+  .hero__copy,
+  .section-lead,
+  .detail-hero__text,
+  .surface-card__body,
+  .info-card__body,
+  .product-panel__desc,
+  .quote-card__body {
+    font-size: 14px;
+    line-height: 1.5;
+  }
+
+  .hero__copy {
+    margin-top: 12px;
+  }
+
+  .hero__actions {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 10px;
+    margin-top: 14px;
+  }
+
+  .premium-button,
+  .back-button,
+  .assistant-submit {
+    width: 100%;
+    border-radius: 12px;
+    padding: 14px;
+    font-size: 14px;
+  }
+
+  .back-button {
+    justify-self: stretch;
+    margin-bottom: 4px;
+    color: rgba(255, 255, 255, 0.9);
   }
 
   .hero__stats {
     grid-template-columns: 1fr;
+    gap: 8px;
+    margin-top: 12px;
+  }
+
+  .stat-card__value {
+    font-size: 1.55rem;
+  }
+
+  .stat-card__label {
+    margin-top: 4px;
+    font-size: 0.7rem;
+    letter-spacing: 0.1em;
+  }
+
+  .hero__panel {
+    padding: 12px;
+  }
+
+  .hero-atlas,
+  .region-grid,
+  .info-grid,
+  .overview-grid,
+  .assistant-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
   }
 
   .assistant-compose {
     grid-template-columns: 1fr;
   }
 
+  .section-stack {
+    gap: 16px;
+  }
+
+  .section-title,
+  .detail-hero__title {
+    font-size: 22px;
+    line-height: 1.15;
+    letter-spacing: -0.035em;
+  }
+
+  .region-card {
+    width: 100%;
+    grid-template-columns: 44px minmax(0, 1fr);
+    gap: 12px;
+    padding: 14px;
+    border-radius: 14px;
+  }
+
+  .region-card__icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 16px;
+  }
+
+  .region-card__title {
+    font-size: 1rem;
+  }
+
+  .region-card__tag {
+    font-size: 0.8rem;
+    line-height: 1.35;
+  }
+
+  .region-card__count,
+  .region-card__meta {
+    grid-column: 2;
+    justify-self: start;
+  }
+
+  .region-card__meta {
+    display: none;
+  }
+
+  .detail-hero {
+    padding: 20px 16px;
+  }
+
   .detail-hero__row {
     flex-direction: column;
+    gap: 10px;
+  }
+
+  .detail-hero__emoji {
+    font-size: 2rem;
+  }
+
+  .quote-card--soft {
+    margin-top: 0;
+  }
+
+  .detail-tabs {
+    top: 64px;
+    overflow-x: hidden;
+  }
+
+  .detail-tabs__inner {
+    display: flex;
+    gap: 10px;
+    overflow-x: auto;
+    padding: 8px 16px;
+    scrollbar-width: none;
+  }
+
+  .detail-tabs__inner::-webkit-scrollbar {
+    display: none;
+  }
+
+  .detail-tab {
+    flex: 0 0 auto;
+    border-radius: 999px;
+    padding: 8px 12px;
+    font-size: 13px;
+    background: rgba(255, 255, 255, 0.6);
+  }
+
+  .detail-tab.is-active {
+    box-shadow: none;
+    border-color: rgba(122, 24, 32, 0.18);
+    background: rgba(122, 24, 32, 0.1);
+  }
+
+  .detail-content {
+    padding: 12px 16px 24px;
   }
 
   .product-panel__body {
     grid-template-columns: 1fr;
   }
 
+  .product-list {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
   .wine-card {
-    padding: 18px;
-    min-height: auto;
+    width: 100%;
+    min-height: 0;
+    padding: 14px;
+    border-radius: 14px;
+    overflow: hidden;
+    grid-template-columns: 40px minmax(0, 1fr);
+    gap: 12px;
   }
 
   .wine-card__title {
-    font-size: 1.08rem;
+    max-width: none;
+    font-size: 0.95rem;
+    line-height: 1.25;
   }
 
   .wine-card__subtitle {
-    font-size: 0.92rem;
+    max-width: none;
+    font-size: 0.82rem;
+    line-height: 1.35;
+  }
+
+  .wine-card__scores {
+    max-width: none;
+    font-size: 0.76rem;
+  }
+
+  .wine-card__icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 14px;
+  }
+
+  .wine-card__arrow {
+    display: none;
+  }
+
+  .assistant-input,
+  .assistant-input--search {
+    width: 100%;
+    max-width: none;
+    border-radius: 10px;
+    padding: 12px;
+    font-size: 14px;
   }
 
   .wine-modal {
