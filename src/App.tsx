@@ -68,6 +68,7 @@ type Palette = (typeof PAL)[keyof typeof PAL];
 type RegionView = {
   id: keyof typeof PAL;
   name: string;
+  wineRegion: string;
   emoji: string;
   tag: string;
   intro: string;
@@ -75,23 +76,23 @@ type RegionView = {
   sell: string;
   producer: string;
   producerNote: string;
-  products: Array<{
-    name: string;
-    region: string;
-    sub: string;
-    blend: string;
-    aging: string;
-    abv: string;
-    scores: string;
-    desc: string;
-    type: "red" | "white" | "sparkling";
-  }>;
+  products: WineProduct[];
 };
 
-type WineProduct = RegionView["products"][number];
+type WineProduct = {
+  name: string;
+  regiao?: string;
+  sub: string;
+  blend: string;
+  aging: string;
+  abv: string;
+  scores: string;
+  desc: string;
+  type: "red" | "white" | "sparkling";
+};
 
-function withRegion(region: string, products: Omit<WineProduct, "region">[]): WineProduct[] {
-  return products.map((product) => ({ ...product, region }));
+function withRegion(regiao: string, products: Array<Omit<WineProduct, "regiao"> & { regiao?: string }>): WineProduct[] {
+  return products.map((product) => ({ ...product, regiao: product.regiao ?? regiao }));
 }
 
 const regionVars = (pal: Palette): CSSProperties =>
@@ -136,7 +137,7 @@ type RegionStudy = {
 /* ── Full portfolio from images ──────────────────────────────── */
 const REGIONS: RegionView[] = [
   {
-    id:"champagne", name:"Champagne", emoji:"🥂", tag:"Luxo e exclusividade",
+    id:"champagne", name:"Champagne", wineRegion:"Champagne", emoji:"🥂", tag:"Luxo e exclusividade",
     intro:"O espumante mais prestigiado do mundo. Denominação de origem exclusiva — método champenoise, região fria, acidez vibrante e finesse incomparável.",
     facts:["Castas: Pinot Noir · Pinot Meunier · Chardonnay","Segunda fermentação em garrafa (méthode champenoise)","Blanc de Blancs: 100% Chardonnay — máxima elegância","Região ao norte de Paris, latitude 49°N — limite da viticultura"],
     sell:"Quando você abre uma Champagne, está servindo a bebida que definiu o conceito de luxo no vinho.",
@@ -152,7 +153,7 @@ const REGIONS: RegionView[] = [
     ]),
   },
   {
-    id:"bordeaux", name:"Bordeaux", emoji:"🏰", tag:"A maior denominação do mundo",
+    id:"bordeaux", name:"Bordeaux", wineRegion:"Bordeaux", emoji:"🏰", tag:"A maior denominação do mundo",
     intro:"106.000 ha, 65 AOCs. Margem Esquerda (Cabernet) versus Margem Direita (Merlot). A capital mundial do vinho de guarda, com o portfólio mais amplo desta ferramenta.",
     facts:["Château: vinhedo único, engarrafado na propriedade","Margem Esquerda: cascalho → Cabernet Sauvignon dominante","Margem Direita: argilo-calcário → Merlot dominante","Classificação de 1855 ainda vigente para o Médoc"],
     sell:"Bordeaux é onde o conceito de 'Château' nasceu — cada garrafa carrega a identidade única de um vinhedo específico.",
@@ -220,7 +221,7 @@ const REGIONS: RegionView[] = [
     ]),
   },
   {
-    id:"bourgogne", name:"Borgonha", emoji:"🏆", tag:"O vinhedo como identidade",
+    id:"bourgogne", name:"Borgonha", wineRegion:"Borgonha", emoji:"🏆", tag:"O vinhedo como identidade",
     intro:"O que define a qualidade é o climat. Regional → Village → Premier Cru → Grand Cru. Côte de Nuits para tintos, Côte de Beaune para brancos e tintos elegantes.",
     facts:["33 Grand Crus, maioria na Côte d'Or","662 Premiers Crus classificados","Quanto mais alto na colina, maior o potencial","Côte de Nuits: Pinot Noir · Côte de Beaune: Chardonnay"],
     sell:"Na Borgonha, duas garrafas do mesmo village podem ser completamente diferentes — o que importa é o climat específico.",
@@ -233,7 +234,7 @@ const REGIONS: RegionView[] = [
       {name:"Jules Descombins Volnay 2023",sub:"Volnay — Côte de Beaune",blend:"100% Pinot Noir",aging:"Barricas de carvalho durante 13 a 15 meses",abv:"A pesquisar",scores:"",desc:"Delicadeza máxima. Floral, sedoso, perfumado. O lado mais feminino do Pinot Noir.",type:"red"},
       {name:"Jules Descombins Pommard 2023",sub:"Pommard — Côte de Beaune",blend:"100% Pinot Noir",aging:"Barricas de carvalho durante 13 a 15 meses",abv:"A pesquisar",scores:"",desc:"Taninos presentes, estrutura marcante. O Pinot Noir mais robusto da Côte de Beaune.",type:"red"},
       {name:"Jules Descombins Nuits-Saint-Georges 2022",sub:"Nuits-Saint-Georges — Côte de Nuits",blend:"100% Pinot Noir",aging:"Barricas de carvalho durante 10 meses, com 30% de barrica nova",abv:"A pesquisar",scores:"",desc:"Power e elegância de Nuits-Saint-Georges. Taninos sólidos com fruta densa.",type:"red"},
-      {name:"Jules Descombins Condrieu Archipel Etoiles",sub:"Condrieu AOC — Rhône",blend:"100% Viognier",aging:"Estagia 10 a 12 meses sobre borras finas",abv:"A pesquisar",scores:"",desc:"Condrieu de Viognier — perfume explosivo de pêssego e flor de laranjeira.",type:"white"},
+      {name:"Jules Descombins Condrieu Archipel Etoiles",regiao:"Rhône",sub:"Condrieu AOC — Rhône",blend:"100% Viognier",aging:"Estagia 10 a 12 meses sobre borras finas",abv:"A pesquisar",scores:"",desc:"Condrieu de Viognier — perfume explosivo de pêssego e flor de laranjeira.",type:"white"},
       {name:"Bourgogne Chardonnay Au Pied du Mont Chauve",sub:"Bourgogne AOC — Côte de Beaune",blend:"Chardonnay",aging:"Em barris de tonéis por 12 meses e finalizado em tanques por 6 meses",abv:"A pesquisar",scores:"WE 88",desc:"Borgonha de boa acessibilidade com maturação mista. Fresco e mineral.",type:"white"},
       {name:"Chassagne-Montrachet 1er Cru Clos Saint Jean",sub:"Chassagne-Montrachet 1er Cru",blend:"Chardonnay",aging:"Sobre borras de 18 meses, incluindo 12 meses em barris de carvalho",abv:"A pesquisar",scores:"WE 93 · Guide Vert RVF 93",desc:"Premier Cru vizinho ao Montrachet. Untuoso, mineral, finalização longa.",type:"white"},
       {name:"Chassagne-Montrachet 1er Cru Au Pied du Mont",sub:"Chassagne-Montrachet 1er Cru",blend:"Pinot Noir",aging:"Envelhecimento por 15 meses e 12 meses em barricas de carvalho francês",abv:"A pesquisar",scores:"WE 94 · JS 91 · La Revue du Vin de France 92",desc:"Premier Cru tinto de Chassagne. Pinot Noir com profundidade e mineralidade.",type:"red"},
@@ -243,7 +244,7 @@ const REGIONS: RegionView[] = [
     ]),
   },
   {
-    id:"rhone", name:"Vale do Rhône", emoji:"🌿", tag:"GSM e Châteauneuf-du-Pape",
+    id:"rhone", name:"Vale do Rhône", wineRegion:"Rhône", emoji:"🌿", tag:"GSM e Châteauneuf-du-Pape",
     intro:"Os vinhos mais intensos da França. Corte GSM e o prestígio absoluto de Châteauneuf-du-Pape. Quatro produtores distintos desta região no portfólio.",
     facts:["GSM: Grenache + Syrah + Mourvèdre","Châteauneuf-du-Pape: até 18 castas autorizadas","Galets roulés retêm o calor solar nas vinhas","Quatro produtores de Rhône no portfólio"],
     sell:"Châteauneuf-du-Pape é o nome mais reconhecível do Rhône — e temos três expressões distintas desta appellation.",
@@ -261,7 +262,7 @@ const REGIONS: RegionView[] = [
     ]),
   },
   {
-    id:"languedoc", name:"Languedoc-Roussillon", emoji:"☀️", tag:"A melhor relação custo-benefício",
+    id:"languedoc", name:"Languedoc-Roussillon", wineRegion:"Languedoc", emoji:"☀️", tag:"A melhor relação custo-benefício",
     intro:"A região que mais produz vinho na França. Porta de entrada ideal para o portfólio francês — castas internacionais e tradicionais com excelente acessibilidade.",
     facts:["IGP Pays d'Oc: castas internacionais, estilo acessível","AOC Languedoc: blends mediterrâneos de caráter","Côtes de Gascogne: Sauvignon Blanc refrescante","Melhor custo-benefício do portfólio francês"],
     sell:"Para clientes que querem vinho francês sem o preço da Borgonha ou Bordeaux, o Languedoc é a resposta perfeita.",
@@ -278,7 +279,7 @@ const REGIONS: RegionView[] = [
     ]),
   },
   {
-    id:"loire", name:"Vale do Loire", emoji:"🌊", tag:"O jardim da França",
+    id:"loire", name:"Vale do Loire", wineRegion:"Loire", emoji:"🌊", tag:"O jardim da França",
     intro:"Sauvignon Blanc de Sancerre, Chenin Blanc versátil e Cabernet Franc elegante. A uva Sauvignon nasceu aqui, não na Nova Zelândia.",
     facts:["Sancerre: referência mundial de Sauvignon Blanc","Chenin Blanc: seco, doce ou espumante","Crémant de Loire: método champenoise","Cabernet Franc: Chinon e Bourgueil"],
     sell:"O Loire produz os melhores Sauvignon Blancs do mundo — é lá que a casta nasceu, antes de viajar para Nova Zelândia e Chile.",
@@ -289,6 +290,14 @@ const REGIONS: RegionView[] = [
     ]),
   },
 ];
+
+type WineProductWithRegion = WineProduct & { regiao: string };
+
+const vinhos = REGIONS.flatMap((region) => region.products);
+
+function getVinhosPorRegiao(regiao: string): WineProductWithRegion[] {
+  return vinhos.filter((vinho): vinho is WineProductWithRegion => vinho.regiao === regiao);
+}
 
 const REGION_STUDY: Record<keyof typeof PAL, RegionStudy> = {
   champagne: {
@@ -914,7 +923,7 @@ function RegionMap({ openRegion }: { openRegion: (id: string) => void }) {
                   <div className="region-card__title">{r.name}</div>
                   <div className="region-card__tag">{r.tag}</div>
                 </div>
-                <div className="region-card__count">{r.products.length} rótulos</div>
+                <div className="region-card__count">{getVinhosPorRegiao(r.wineRegion).length} rótulos</div>
                 <div className="region-card__meta">
                   <span className="region-card__arrow">›</span>
                 </div>
@@ -937,9 +946,9 @@ function RegionMap({ openRegion }: { openRegion: (id: string) => void }) {
 
 function RegionDetail({ region, setPage }: { region: RegionView; setPage: (page: string) => void; }) {
   const [tab, setTab] = useState("products");
-  const [sel, setSel] = useState<(typeof region.products)[number] | null>(null);
+  const [sel, setSel] = useState<WineProductWithRegion | null>(null);
   const pal = PAL[region.id];
-  const visibleProducts = region.products;
+  const visibleProducts = getVinhosPorRegiao(region.wineRegion);
 
   return (
     <main className="region-detail">
@@ -967,7 +976,7 @@ function RegionDetail({ region, setPage }: { region: RegionView; setPage: (page:
       <section className="detail-tabs">
         <div className="detail-tabs__inner">
           {[
-            ["products", `Rótulos (${region.products.length})`],
+            ["products", `Rótulos (${visibleProducts.length})`],
             ["overview", "Terroir e conceitos"],
             ["assistant", "Assistente de Vendas"],
           ].map(([id, label]) => (
@@ -1016,7 +1025,7 @@ function RegionDetail({ region, setPage }: { region: RegionView; setPage: (page:
                     ×
                   </button>
                   <div className="wine-modal__header">
-                    <span className="wine-modal__category">{sel.region}</span>
+                    <span className="wine-modal__category">{sel.regiao}</span>
                     <h3 className="wine-modal__title">{sel.name}</h3>
                     <div className="wine-modal__tag">{sel.sub}</div>
                   </div>
