@@ -1,38 +1,31 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 280">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 400">
   <!-- Garrafa 1 (esquerda) -->
-  <path d="M 45 15 Q 38 20 38 30 L 38 100 Q 38 110 45 115 L 52 145 L 68 145 L 75 115 Q 82 110 82 100 L 82 30 Q 82 20 75 15 Z" fill="#A0342F" stroke="#6B1F1A" stroke-width="2"/>
-  
-  <!-- Gargalo garrafa 1 -->
-  <rect x="55" y="8" width="8" height="8" fill="#8B2D28" stroke="#6B1F1A" stroke-width="1"/>
+  <path d="M 70 40 Q 60 50 60 65 L 60 140 Q 60 155 70 165 L 82 210 L 108 210 L 120 165 Q 130 155 130 140 L 130 65 Q 130 50 120 40 Z" fill="#8B3A3A" stroke="#5C1A1A" stroke-width="2.5"/>
+  <rect x="90" y="30" width="10" height="12" fill="#6B2A2A"/>
   
   <!-- Garrafa 2 (centro) -->
-  <path d="M 92 10 Q 85 15 85 25 L 85 95 Q 85 105 92 110 L 100 140 L 116 140 L 124 110 Q 131 105 131 95 L 131 25 Q 131 15 124 10 Z" fill="#C1452F" stroke="#6B1F1A" stroke-width="2"/>
-  
-  <!-- Gargalo garrafa 2 -->
-  <rect x="104" y="3" width="8" height="8" fill="#A0342F" stroke="#6B1F1A" stroke-width="1"/>
+  <path d="M 145 25 Q 132 35 132 52 L 132 130 Q 132 148 145 160 L 160 210 L 186 210 L 201 160 Q 214 148 214 130 L 214 52 Q 214 35 201 25 Z" fill="#A04040" stroke="#5C1A1A" stroke-width="2.5"/>
+  <rect x="165" y="12" width="12" height="16" fill="#7B2A2A"/>
   
   <!-- Garrafa 3 (direita) -->
-  <path d="M 139 15 Q 132 20 132 30 L 132 100 Q 132 110 139 115 L 146 145 L 162 145 L 169 115 Q 176 110 176 100 L 176 30 Q 176 20 169 15 Z" fill="#A0342F" stroke="#6B1F1A" stroke-width="2"/>
+  <path d="M 220 40 Q 210 50 210 65 L 210 140 Q 210 155 220 165 L 232 210 L 258 210 L 270 165 Q 280 155 280 140 L 280 65 Q 280 50 270 40 Z" fill="#8B3A3A" stroke="#5C1A1A" stroke-width="2.5"/>
+  <rect x="240" y="30" width="10" height="12" fill="#6B2A2A"/>
   
-  <!-- Gargalo garrafa 3 -->
-  <rect x="149" y="8" width="8" height="8" fill="#8B2D28" stroke="#6B1F1A" stroke-width="1"/>
+  <!-- Taça de vinho - Haste esquerda curva -->
+  <path d="M 100 220 Q 85 250 85 280" fill="none" stroke="#FF8C42" stroke-width="8" stroke-linecap="round"/>
   
-  <!-- Taça de vinho -->
-  <g>
-    <!-- Haste da taça -->
-    <rect x="95" y="165" width="3" height="40" fill="#D4893D" stroke="#B8740F" stroke-width="1"/>
-    <rect x="102" y="165" width="3" height="40" fill="#D4893D" stroke="#B8740F" stroke-width="1"/>
-    
-    <!-- Base (pé) da taça -->
-    <ellipse cx="100" cy="210" rx="14" ry="6" fill="#E89B3C" stroke="#B8740F" stroke-width="1.5"/>
-    
-    <!-- Cálice (corpo da taça) -->
-    <path d="M 70 160 Q 65 175 65 185 Q 65 200 100 208 Q 135 200 135 185 Q 135 175 130 160 Z" fill="#FF9E42" stroke="#E67E22" stroke-width="2"/>
-    
-    <!-- Detalhe brilho do vinho dentro -->
-    <path d="M 75 165 Q 72 178 72 185 Q 72 198 100 204 Q 128 198 128 185 Q 128 178 125 165" fill="none" stroke="#FFBB77" stroke-width="1.5" opacity="0.7"/>
-    
-    <!-- Borda da taça (topo) -->
-    <ellipse cx="100" cy="160" rx="30" ry="6" fill="none" stroke="#E67E22" stroke-width="1.5"/>
-  </g>
+  <!-- Taça de vinho - Haste direita curva -->
+  <path d="M 200 220 Q 215 250 215 280" fill="none" stroke="#FF8C42" stroke-width="8" stroke-linecap="round"/>
+  
+  <!-- Base da taça -->
+  <ellipse cx="150" cy="290" rx="20" ry="10" fill="#FF8C42"/>
+  
+  <!-- Cálice (corpo principal) - forma de V -->
+  <path d="M 60 220 L 100 320 L 200 320 L 240 220 Z" fill="#FF9955" stroke="#FF7722" stroke-width="3"/>
+  
+  <!-- Detalhe interno do vinho -->
+  <path d="M 75 240 L 110 310 L 190 310 L 225 240" fill="#FFB388" opacity="0.6"/>
+  
+  <!-- Borda superior da taça -->
+  <path d="M 60 220 Q 150 200 240 220" fill="none" stroke="#FF7722" stroke-width="2.5"/>
 </svg>
